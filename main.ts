@@ -229,6 +229,7 @@ const statusStates = {
   'status.productRunning': ['Product running', 'boolean', 'indicator.working'],
   'status.ready': ['Coffee ready', 'boolean', 'indicator'],
   'status.activeAlerts': ['Active idle flags', 'string', 'json'],
+  'status.filterChangeNecessary': ['Filter change necessary', 'boolean', 'indicator'],
   'status.noBeans': ['No beans', 'boolean', 'indicator'],
   'status.milkCleaning': ['Milk cleaning', 'boolean', 'indicator'],
   'status.milkCleaningNecessary': [
@@ -456,6 +457,7 @@ class JuraAdapter extends Adapter {
         ? (status.alertBits?.includes(13) ?? false)
         : null,
       'status.activeAlerts': alerts ? JSON.stringify(alerts) : null,
+      'status.filterChangeNecessary': status.alertBits?.includes(32) ?? false,
       'status.noBeans': status.alertBits?.includes(10) ?? false,
       'status.milkCleaning':
         catalog?.modelId === 'EF545' && status.progress?.code === 0xff,

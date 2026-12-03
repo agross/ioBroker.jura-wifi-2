@@ -47,6 +47,7 @@ For instance `jura-wifi-2.0`:
 | `info.name`, `info.model`, `info.module`, `info.articleNumber` | Identity and firmware reported by the machine |
 | `status.ready`, `status.productRunning` | Ready flag and product activity |
 | `status.activeAlerts` | JSON array of active idle flags with bit numbers and catalog labels, or null while a product runs |
+| `status.filterChangeNecessary` | True while idle alert bit 32 (`Filter alert`) is active. False during a product run |
 | `status.noBeans` | True while idle alert bit 10 (`No beans`) is active. False during a product run |
 | `status.milkCleaning` | True while the Z10 reports the milk-cleaning phase (`P_Mode`) |
 | `status.milkCleaningNecessary` | True while the active alerts include the milk-cleaning request |
@@ -218,6 +219,10 @@ Publishing](https://docs.npmjs.com/trusted-publishers/) for
 for subsequent versions.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Expose the `Filter alert` as the boolean `status.filterChangeNecessary` state.
 
 ### 0.3.6 (2026-12-03)
 
