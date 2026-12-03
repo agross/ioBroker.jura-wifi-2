@@ -219,7 +219,7 @@ for subsequent versions.
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.3.6 (2026-12-03)
 
 - Expose the `No beans` alert as the boolean `status.noBeans` state and cover it with a simulator test.
 - Require automated tests for behavior changes in `AGENTS.md`.
