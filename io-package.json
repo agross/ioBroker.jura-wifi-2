@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "jura-wifi-2",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "news": {
+      "0.3.7": {
+        "en": "Expose the filter alert as the boolean state `status.filterChangeNecessary`.",
+        "de": "Den Filterhinweis als booleschen Datenpunkt `status.filterChangeNecessary` bereitstellen.",
+        "ru": "Предупреждение о фильтре доступно как логическое состояние `status.filterChangeNecessary`.",
+        "pt": "Disponibiliza o aviso do filtro como o estado booleano `status.filterChangeNecessary`.",
+        "nl": "De filtermelding is beschikbaar als booleaanse status `status.filterChangeNecessary`.",
+        "fr": "L’alerte du filtre est disponible dans l’état booléen `status.filterChangeNecessary`.",
+        "it": "L’avviso del filtro è disponibile come stato booleano `status.filterChangeNecessary`.",
+        "es": "La alerta del filtro está disponible como estado booleano `status.filterChangeNecessary`.",
+        "pl": "Alert filtra jest dostępny jako stan logiczny `status.filterChangeNecessary`.",
+        "uk": "Попередження про фільтр доступне як булевий стан `status.filterChangeNecessary`.",
+        "zh-cn": "筛选器警报以布尔状态 `status.filterChangeNecessary` 提供。"
+      },
       "0.3.6": {
         "en": "- Expose the `No beans` alert as the boolean `status.noBeans` state and cover it with a simulator test.\n- Require automated tests for behavior changes in `AGENTS.md`.\n- Use the shared ioBroker ESLint rules with type-aware checks.\n- Use TypeScript 6.0.3 for compatibility with the ioBroker ESLint configuration.\n- Clean the build output with `@iobroker/adapter-dev` before compiling the adapter and tests.\n- Extend the shared Node.js 22 TypeScript configuration.\n- Use Node.js 22 types to match the minimum supported runtime.\n- Add VS Code schema validation for adapter metadata and Admin settings.\n- Remove the obsolete `materialize` flag from the Admin configuration metadata.\n- Rename the adapter title to JURA WiFi Connect V2.\n- Add JURA, coffee-maker, and WiFi Connect search keywords.\n- Localize the adapter title, description, and published release news.\n- Serve the bundled JURA icon at 512 × 512 pixels in the ioBroker listing.\n- Include maintainer contact details and copyright notices.\n- Require ioBroker Admin 7.6.20 or later.\n- Set responsive widths for all Admin settings and custom drink controls.\n- Use npm packages for installation through ioBroker Admin.\n- Use adapter-managed polling timers and clear pending polls on unload.\n- Cancel superseded workflow runs for the same Git ref.\n- Gate releases on lint, package validation, simulator tests, and adapter startup\n  tests on Ubuntu, Windows, and macOS. Use Mocha from `@iobroker/testing`.\n- Document the work-in-progress changelog rule for contributors.",
         "de": "- Den Hinweis „Keine Bohnen“ als booleschen Datenpunkt `status.noBeans` bereitstellen und im Simulator testen.\n- Automatisierte Tests für Verhaltensänderungen in `AGENTS.md` vorschreiben.\n- Verwenden Sie die IOBroker ESLint-Regeln typgenau.\n- Verwenden Sie TypeScript 6.0.3 für Kompatibilität mit ioBroker ESLint.\n- Reinigen Sie die Build-Ausgabe mit @iobroker /adapter-dev, bevor Sie ihn kompilieren und testen.\n- Erweitern Sie die geteilte Node.js 22 TypeScript-Konfiguration.\n- Verwenden Sie Node.js 22 Typen für die Mindestlaufzeit.\n- VS-Code-Schemavalidierung für Adapterdaten und Admin-Einstellungen.\n- Entfernen Sie das veraltete „Materialize“ -Flag aus den Admin-Metadaten.\n- Benennt den Adapter in JURA WiFi Connect V2 um.\n- Fügen Sie die Suchbegriffe JURA, Kaffeemaschine und WLAN hinzu.\n- Lokalisieren Sie Adaptertitel, Beschreibung und Release-News.\n- Bieten Sie das JURA-Symbol im ioBroker-Angebot mit 512 × 512 Pixeln an.\n- Beinhaltet Kontaktdaten und Copyright-Hinweise.\n- Benötigt ioBroker Admin 7.6.20 oder höher.\n- Passen Sie alle Admin- und Getränkeeinstellungen an.\n- Installieren Sie NPM-Pakete über ioBroker Admin.\n- Mit adaptergesteuerten Umfrage-Timern löschen Sie ausstehende Umfragen.\n- Storniert Workflowläufe für dieselbe Git-Ref.\n- Gate-Releases auf Lint, Paketvalidierung, Simulatortests und Adapterstart\n  testet auf Ubuntu, Windows und macOS. Nehmt Mocha von @iobroker /testing.\n- Dokumentieren Sie die aktuelle Changelog-Regel für Mitwirkende.",

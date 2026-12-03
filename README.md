@@ -220,7 +220,7 @@ for subsequent versions.
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.3.7 (2026-12-03)
 
 - Expose the `Filter alert` as the boolean `status.filterChangeNecessary` state.
 
