@@ -474,6 +474,32 @@ test('the milk cleaning indicator follows the active cleaning alert', async t =>
   assert.equal(adapter.states.get(indicator)?.val, false);
 });
 
+test('the noBeans indicator follows idle alert bit 10', async t => {
+  const machine = new SimulatedMachine();
+  const { adapter, poll } = await startAdapter(t, machine, {
+    ...config,
+    token: '',
+  });
+  const indicator = 'status.noBeans';
+
+  machine.idleAlertBits = [10, 13];
+  await poll();
+  assert.equal(adapter.states.get(indicator)?.val, true);
+  assert.equal(adapter.states.get(indicator)?.ack, true);
+
+  machine.idleAlertBits = [13];
+  await poll();
+  assert.equal(adapter.states.get(indicator)?.val, false);
+
+  machine.idleAlertBits = [10];
+  await poll();
+  assert.equal(adapter.states.get(indicator)?.val, true);
+
+  machine.brewing = true;
+  await poll();
+  assert.equal(adapter.states.get(indicator)?.val, false);
+});
+
 test('a paired machine reconnects after an outage without pairing again', async t => {
   const machine = new SimulatedMachine();
   const { adapter, now, poll } = await startAdapter(t, machine, config);

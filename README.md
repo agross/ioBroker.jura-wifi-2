@@ -47,6 +47,7 @@ For instance `jura-wifi-2.0`:
 | `info.name`, `info.model`, `info.module`, `info.articleNumber` | Identity and firmware reported by the machine |
 | `status.ready`, `status.productRunning` | Ready flag and product activity |
 | `status.activeAlerts` | JSON array of active idle flags with bit numbers and catalog labels, or null while a product runs |
+| `status.noBeans` | True while idle alert bit 10 (`No beans`) is active. False during a product run |
 | `status.milkCleaning` | True while the Z10 reports the milk-cleaning phase (`P_Mode`) |
 | `status.milkCleaningNecessary` | True while the active alerts include the milk-cleaning request |
 | `status.payload` | Latest raw UDP status payload as hex |
@@ -220,6 +221,8 @@ for subsequent versions.
 
 ### **WORK IN PROGRESS**
 
+- Expose the `No beans` alert as the boolean `status.noBeans` state and cover it with a simulator test.
+- Require automated tests for behavior changes in `AGENTS.md`.
 - Use the shared ioBroker ESLint rules with type-aware checks.
 - Use TypeScript 6.0.3 for compatibility with the ioBroker ESLint configuration.
 - Clean the build output with `@iobroker/adapter-dev` before compiling the adapter and tests.
