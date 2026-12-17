@@ -224,6 +224,7 @@ for subsequent versions.
 
 - Link to JURA’s website in the adapter description.
 - Require `@iobroker/testing` 6.3.4 or later for adapter tests.
+- Use ESLint from the shared ioBroker configuration’s peer dependencies.
 
 ### 0.3.7 (2026-12-03)
 
