@@ -223,6 +223,7 @@ for subsequent versions.
 ### **WORK IN PROGRESS**
 
 - Link to JURA’s website in the adapter description.
+- Require `@iobroker/testing` 6.3.4 or later for adapter tests.
 
 ### 0.3.7 (2026-12-03)
 
