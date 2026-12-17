@@ -1,6 +1,6 @@
 # JURA WiFi Connect V2
 
-Monitor a JURA coffee machine on your LAN and send brew, stop, and statistics
+Monitor a [JURA](https://www.jura.com/) coffee machine on your LAN and send brew, stop, and statistics
 requests from ioBroker. UDP monitoring works without credentials. TCP commands
 use the pairing token and the machine's setup PIN if one is configured.
 
@@ -219,6 +219,10 @@ Publishing](https://docs.npmjs.com/trusted-publishers/) for
 for subsequent versions.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Link to JURA’s website in the adapter description.
 
 ### 0.3.7 (2026-12-03)
 
