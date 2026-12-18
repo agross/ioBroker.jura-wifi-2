@@ -424,6 +424,50 @@ test('preserved obsolete switches become inactive and a returning recipe works a
   await until(() => machine.brewRequests.length === 1, 'restored recipe command');
 });
 
+test('case-only custom recipe renames reuse protected IDs and keep brewing', async t => {
+  const history = { 'history.0': { enabled: true } };
+  const existingId = 'products.custom.My_Drink';
+  const machine = new SimulatedMachine();
+  const { adapter, poll } = await startAdapter(t, machine, {
+    ...config,
+    customRecipes: [{ name: 'my drink', recipe: '{"productCode":2}' }],
+  }, store => {
+    store.objects.set(existingId, {
+      type: 'state',
+      common: { name: 'Brew My Drink', type: 'boolean', role: 'switch', read: true, write: true, custom: history, dontDelete: true },
+      native: { customRecipe: true },
+    });
+  });
+  await poll();
+  await poll();
+  await until(() => adapter.states.get(commandResult)?.val === 'Statistics refreshed', 'startup statistics');
+  assert.equal(adapter.objects.has('products.custom.my_drink'), false);
+  const object = adapter.objects.get(existingId)!;
+  assert.equal(object.common.name, 'Brew my drink');
+  assert.deepEqual((object.common as ioBroker.StateCommon).custom, history);
+  assert.equal(object.common.dontDelete, true);
+  const ids = [...adapter.objects.keys()].map(id => id.toLowerCase());
+  assert.equal(new Set(ids).size, ids.length);
+  adapter.write(existingId, true);
+  await until(() => machine.brewRequests.length === 1, 'case-renamed recipe command');
+});
+
+test('a case-insensitive conflict with a user-managed state rejects the custom recipe', async t => {
+  const { adapter } = await startAdapter(t, new SimulatedMachine(), {
+    ...config,
+    customRecipes: [{ name: 'my drink', recipe: '{"productCode":2}' }],
+  }, store => {
+    store.objects.set('products.custom.My_Drink', {
+      type: 'state',
+      common: { name: 'User-managed state', type: 'boolean', role: 'state', read: true, write: false, dontDelete: true },
+      native: {},
+    });
+  });
+  assert.equal(adapter.objects.has('products.custom.my_drink'), false);
+  assert.equal(adapter.objects.get('products.custom.My_Drink')?.common.name, 'User-managed state');
+  assert(adapter.warnings.includes('Custom drink conflicts with existing state IDs: my drink'));
+});
+
 test('catalog names differing only by case get product-code suffixes', async t => {
   const catalog = catalogFor('EF545M V02.01')!;
   const coffee = catalog.products.find(product => product.name === 'Coffee')!;

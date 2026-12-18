@@ -178,6 +178,8 @@ See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates,
 
 ### **WORK IN PROGRESS**
 
+- Reuse existing custom-drink IDs after case-only name changes so history and deletion protection cannot cause duplicate IDs.
+
 - Replace invalid characters in product, counter, and custom drink IDs with underscores while keeping display names. Update scripts using the old IDs.
 
 - Make the stop and statistics refresh buttons write-only on new and existing installations.

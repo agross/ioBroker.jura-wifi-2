@@ -608,6 +608,11 @@ class JuraAdapter extends Adapter {
 
   private async syncCustomRecipes() {
     const prefix = 'products.custom.';
+    const startkey = `${this.namespace}.${prefix}`;
+    const { rows: states } = await this.getObjectViewAsync('system', 'state', {
+      startkey,
+      endkey: `${startkey.slice(0, -1)}/`,
+    });
     const seen = new Map<string, string>();
     const rows = this.config.customRecipes;
     for (const row of Array.isArray(rows) ? rows : []) {
@@ -616,8 +621,17 @@ class JuraAdapter extends Adapter {
         this.log.warn('Custom drink requires a name');
         continue;
       }
-      const id = prefix + this.productStateName(name);
-      const collisionKey = id.toLowerCase();
+      const requestedId = prefix + this.productStateName(name);
+      const collisionKey = requestedId.toLowerCase();
+      const existing = states.filter(({ id }) =>
+        id.toLowerCase() === `${this.namespace}.${collisionKey}`,
+      );
+      if (existing.length > 1 || (existing.length === 1 && existing[0].value.native.customRecipe !== true)) {
+        this.log.warn(`Custom drink conflicts with existing state IDs: ${name}`);
+        continue;
+      }
+      // Reuse an existing ID on case-only renames so its history stays attached.
+      const id = existing[0]?.id.slice(this.namespace.length + 1) ?? requestedId;
       const previousId = seen.get(collisionKey);
       if (previousId) {
         this.customRecipes.delete(previousId);
@@ -638,11 +652,6 @@ class JuraAdapter extends Adapter {
       }
     }
 
-    const startkey = `${this.namespace}.${prefix}`;
-    const { rows: states } = await this.getObjectViewAsync('system', 'state', {
-      startkey,
-      endkey: `${startkey.slice(0, -1)}/`,
-    });
     for (const { id, value } of states) {
       if (
         id.startsWith(startkey) &&
