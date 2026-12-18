@@ -313,7 +313,7 @@ class JuraAdapter extends Adapter {
     type: ioBroker.StateCommon['type'],
     role: string,
     extra: Pick<ioBroker.StateCommon, 'unit' | 'def'> &
-      Partial<Pick<ioBroker.StateCommon, 'write'>> = {},
+      Partial<Pick<ioBroker.StateCommon, 'read' | 'write'>> = {},
     native: Record<string, unknown> = {},
   ) {
     await this.setObjectNotExistsAsync(id, {
@@ -383,11 +383,17 @@ class JuraAdapter extends Adapter {
     for (const [command, [name, type, role, idle]] of Object.entries(
       commands,
     )) {
-      await this.state(`commands.${command}`, name, type, role, {
+      const id = `commands.${command}`;
+      const read = !role.startsWith('button');
+      await this.state(id, name, type, role, {
+        read,
         write: true,
         def: idle,
       });
-      await this.setStateAsync(`commands.${command}`, idle, true);
+      if (!read && (await this.getObjectAsync(id))?.common.read) {
+        await this.extendObjectAsync(id, { common: { read } });
+      }
+      await this.setStateAsync(id, idle, true);
     }
     await this.setStateAsync('info.commandResult', '', true);
     await this.syncCustomRecipes();

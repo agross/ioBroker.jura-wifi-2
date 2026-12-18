@@ -177,6 +177,8 @@ See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates,
 
 ### **WORK IN PROGRESS**
 
+- Make the stop and statistics refresh buttons write-only on new and existing installations.
+
 - Preserve cached catalog JSON and deletion protection when migrating the catalog state.
 
 - Keep production TypeScript under `src/` and update build, package, and catalog-loading paths.

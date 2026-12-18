@@ -25,6 +25,24 @@ async function startPaired(
   return { machine, ...fixture };
 }
 
+test('command buttons are write-only on creation and upgrade', async t => {
+  const { adapter } = await startAdapter(t, new SimulatedMachine(), config, store => {
+    store.objects.set('commands.stop', {
+      type: 'state',
+      common: { name: 'Stop', type: 'boolean', role: 'button.stop', read: true, write: true, dontDelete: true },
+      native: {},
+    });
+  });
+  for (const id of ['commands.stop', 'commands.refreshStatistics']) {
+    const button = adapter.objects.get(id)!;
+    assert.equal(button.common.read, false);
+    assert.equal(button.common.write, true);
+    assert.equal(adapter.states.get(id)?.val, false);
+  }
+  assert.equal(adapter.objects.get('commands.stop')?.common.dontDelete, true);
+  assert.equal(adapter.objects.get('commands.brew')?.common.read, true);
+});
+
 test('catalog migration preserves brew switches and history while removing state parents', async t => {
   for (const upgrade of [false, true]) {
     await t.test(upgrade ? 'existing catalog state' : 'fresh installation', async t => {
