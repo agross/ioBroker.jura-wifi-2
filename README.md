@@ -166,6 +166,8 @@ After saving, write `true` with `ack: false` to
 `jura-wifi-2.0.products.custom.My Drink`. The switch resets to `false` with
 `ack: true` when the machine accepts the request. Custom recipes are stored in
 the adapter settings. They leave the machine's saved recipes unchanged.
+Removed recipes with history settings or deletion protection remain as read-only
+states marked `(inactive)`. Adding the recipe again restores its brew switch.
 
 ## Development
 
@@ -225,6 +227,8 @@ for subsequent versions.
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Keep obsolete brew switches with user history settings as read-only inactive states, and restore controls when their recipes return.
 
 - Reject custom-drink IDs that differ only by case and disambiguate case-insensitive catalog name collisions.
 

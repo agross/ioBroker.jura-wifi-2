@@ -331,6 +331,22 @@ class JuraAdapter extends Adapter {
     });
   }
 
+  private async disableStaleSwitch(id: string, object: ioBroker.StateObject) {
+    if (object.common.write === false && object.common.role === 'state') return;
+    const name = typeof object.common.name === 'string'
+      ? object.common.name
+      : object.common.name.en ?? id;
+    await this.extendObjectAsync(id, {
+      common: { name: `${name} (inactive)`, role: 'state', write: false },
+    });
+  }
+
+  private async enableBrewSwitch(id: string, name: string) {
+    await this.extendObjectAsync(id, {
+      common: { name: `Brew ${name}`, role: 'switch', write: true },
+    });
+  }
+
   private async start() {
     await this.publish({ 'info.connection': false, 'info.reachable': false });
     const pin = this.config.setupPin?.trim() ?? '';
@@ -609,11 +625,14 @@ class JuraAdapter extends Adapter {
       if (
         id.startsWith(startkey) &&
         value.native.customRecipe === true &&
-        !value.common.custom &&
-        !value.common.dontDelete &&
         !this.customRecipes.has(id.slice(this.namespace.length + 1))
       ) {
-        await this.delObjectAsync(id.slice(this.namespace.length + 1));
+        const relativeId = id.slice(this.namespace.length + 1);
+        if (value.common.custom || value.common.dontDelete) {
+          await this.disableStaleSwitch(relativeId, value);
+        } else {
+          await this.delObjectAsync(relativeId);
+        }
       }
     }
 
@@ -628,6 +647,7 @@ class JuraAdapter extends Adapter {
         { write: true, def: false },
         { customRecipe: true },
       );
+      await this.enableBrewSwitch(id, name);
     }
   }
 
@@ -644,11 +664,13 @@ class JuraAdapter extends Adapter {
       if (
         id.startsWith(prefix) &&
         value.native.coldBrew === true &&
-        !value.common.custom &&
-        !value.common.dontDelete &&
         !switches.has(relativeId)
       ) {
-        await this.delObjectAsync(relativeId);
+        if (value.common.custom || value.common.dontDelete) {
+          await this.disableStaleSwitch(relativeId, value);
+        } else {
+          await this.delObjectAsync(relativeId);
+        }
       }
     }
   }
@@ -663,6 +685,7 @@ class JuraAdapter extends Adapter {
       { write: true, def: false },
       recipe.coldBrew ? { coldBrew: true } : {},
     );
+    await this.enableBrewSwitch(id, recipe.name);
 
     if (recipe.coldBrew) return;
     const legacyId = `products.catalog.${productId(recipe.product.code)}`;
@@ -679,12 +702,14 @@ class JuraAdapter extends Adapter {
     if (
       legacy?.from === `system.adapter.${this.namespace}` &&
       legacy.type === 'state' &&
-      legacy.common.name === name &&
-      legacy.common.role === role &&
-      !legacy.common.custom &&
-      !legacy.common.dontDelete
+      (legacy.common.name === name || legacy.common.name === `${name} (inactive)`) &&
+      (legacy.common.role === role || (role === 'switch' && legacy.common.role === 'state'))
     ) {
-      await this.delObjectAsync(legacyId);
+      if (legacy.common.custom || legacy.common.dontDelete) {
+        if (role === 'switch') await this.disableStaleSwitch(legacyId, legacy);
+      } else {
+        await this.delObjectAsync(legacyId);
+      }
     }
   }
 

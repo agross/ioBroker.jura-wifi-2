@@ -337,6 +337,48 @@ test('custom drink synchronization removes stale switches and skips ambiguous na
   assert(adapter.warnings.includes('Custom drink names must have distinct state IDs: espresso'));
 });
 
+test('preserved obsolete switches become inactive and a returning recipe works again', async t => {
+  const history = { 'history.0': { enabled: true } };
+  const machine = new SimulatedMachine();
+  const { adapter, poll } = await startAdapter(t, machine, {
+    ...config,
+    customRecipes: [{ name: 'Returning Drink', recipe: '{"productCode":2}' }],
+  }, store => {
+    for (const [id, name, native] of [
+      ['products.custom.Removed', 'Brew Removed', { customRecipe: true }],
+      ['products.catalog.Cold Brew Removed', 'Brew Cold Brew Removed', { coldBrew: true }],
+      ['products.catalog.02', 'Brew Espresso', {}],
+      ['products.custom.Returning Drink', 'Brew Returning Drink (inactive)', { customRecipe: true }],
+    ] as const) {
+      store.objects.set(id, {
+        type: 'state',
+        from: 'system.adapter.jura-wifi-2.0',
+        common: { name, type: 'boolean', role: name.endsWith(' (inactive)') ? 'state' : 'switch', read: true, write: !name.endsWith(' (inactive)'), custom: history, dontDelete: true },
+        native,
+      });
+    }
+  });
+  await poll();
+  await poll();
+  await until(() => adapter.states.get(commandResult)?.val === 'Statistics refreshed', 'startup statistics');
+  for (const id of ['products.custom.Removed', 'products.catalog.Cold Brew Removed', 'products.catalog.02']) {
+    const object = adapter.objects.get(id)!;
+    assert.equal((object.common as ioBroker.StateCommon).write, false);
+    assert.equal((object.common as ioBroker.StateCommon).role, 'state');
+    assert(typeof object.common.name === 'string' && object.common.name.endsWith(' (inactive)'));
+    assert.deepEqual((object.common as ioBroker.StateCommon).custom, history);
+    assert.equal(object.common.dontDelete, true);
+    adapter.write(id, true);
+  }
+  assert.deepEqual(machine.brewRequests, []);
+  const restored = adapter.objects.get('products.custom.Returning Drink')!;
+  assert.equal((restored.common as ioBroker.StateCommon).write, true);
+  assert.equal(restored.common.name, 'Brew Returning Drink');
+  assert.deepEqual((restored.common as ioBroker.StateCommon).custom, history);
+  adapter.write('products.custom.Returning Drink', true);
+  await until(() => machine.brewRequests.length === 1, 'restored recipe command');
+});
+
 test('catalog names differing only by case get product-code suffixes', async t => {
   const catalog = catalogFor('EF545M V02.01')!;
   const coffee = catalog.products.find(product => product.name === 'Coffee')!;

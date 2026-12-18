@@ -143,6 +143,17 @@ class StateStore extends EventEmitter {
     this.objects.set(id, object);
   }
 
+  async extendObjectAsync(id: string, extension: Partial<TestObject>) {
+    const object = this.objects.get(id);
+    assert(object, `Cannot extend missing object ${id}`);
+    this.objects.set(id, {
+      ...object,
+      ...extension,
+      common: { ...object.common, ...extension.common } as TestObject['common'],
+      native: { ...object.native, ...extension.native },
+    });
+  }
+
   async delStateAsync(id: string) {
     this.states.delete(id);
   }
