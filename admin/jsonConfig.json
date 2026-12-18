@@ -397,6 +397,11 @@
           "attr": "recipe",
           "label": "Brew parameters (JSON)",
           "hidden": "!(data.useJson ?? !!data.recipe)",
+          "onChange": {
+            "alsoDependsOn": ["useJson"],
+            "ignoreOwnChanges": true,
+            "calculateFunc": "const productCode = Number(data.productCode);\nif (!Number.isInteger(productCode) || productCode <= 0) return data.recipe;\nconst recipe = { productCode };\nconst prefix = productCode + ':';\nfor (const key of ['strength', 'water', 'milkAmount', 'milkFoam', 'bypass', 'grindLevel', 'grinderRatio', 'preselections', 'strokes', 'milkPause', 'milkTemperature', 'milkFoamTemperature', 'temperature']) {\n  const option = data[key];\n  if (typeof option !== 'string' || !option.startsWith(prefix)) continue;\n  const value = option.slice(prefix.length);\n  recipe[key] = key === 'preselections' ? value.split('+') : key === 'temperature' ? value : Number(value);\n}\nconst generated = JSON.stringify(recipe, null, 2);\nif (data.useJson) return data.recipe || generated;\nreturn data.recipe === generated ? null : data.recipe;"
+          },
           "validateJson": true,
           "allowEmpty": true,
           "help": "Enter a numeric productCode and any overrides you want. Example: {\"productCode\": 5, \"water\": 90, \"milkAmount\": 9, \"milkFoam\": 2}. Omitted settings use the base drink defaults. Find product codes and allowed ranges in the products.catalogData state.",

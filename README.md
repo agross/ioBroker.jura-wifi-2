@@ -155,9 +155,9 @@ default. Overrides apply only to the base drink they were selected for. The
 editor uses the last detected model when the machine is off, even after an
 adapter restart.
 
-If the catalog is unavailable, enable **Edit recipe as JSON** and enter the
-same JSON you would send to `commands.brew`. Existing JSON recipes open in
-that editor automatically.
+Enable **Edit recipe as JSON** to see the base drink and overrides as a
+`commands.brew` request. Existing JSON takes precedence so switching modes
+preserves manual edits. You can also enter JSON when the catalog is unavailable.
 
 ```json
 {"productCode": 5, "water": 90, "milkAmount": 9, "milkFoam": 2}
@@ -177,6 +177,8 @@ See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates,
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Populate the JSON editor from the selected base drink and guided overrides when switching modes.
 
 - Reuse existing custom-drink IDs after case-only name changes so history and deletion protection cannot cause duplicate IDs.
 
