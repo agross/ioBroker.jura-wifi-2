@@ -132,6 +132,14 @@ class StateStore extends EventEmitter {
     this.states.delete(id);
   }
 
+  async setObjectAsync(id: string, object: TestObject) {
+    this.objects.set(id, object);
+  }
+
+  async delStateAsync(id: string) {
+    this.states.delete(id);
+  }
+
   sendTo(
     to: string,
     command: string,

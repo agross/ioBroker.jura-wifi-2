@@ -54,7 +54,7 @@ For instance `jura-wifi-2.0`:
 | `status.payload` | Latest raw UDP status payload as hex |
 | `status.phaseCode`, `status.phase` | Current product phase. Cleared when idle |
 | `status.dispensed`, `status.target`, `status.progress` | Milliliters dispensed, target milliliters, and percentage during dispensing |
-| `products.catalog` | JSON array of product codes, defaults, and allowed ranges |
+| `products.catalogData` | JSON array of product codes, defaults, and allowed ranges |
 | `products.catalog.<product name>` | Writable boolean switch named `Brew <product>` that uses the catalog defaults |
 | `products.custom.<drink name>` | Writable boolean switch that brews a saved custom drink |
 | `products.counts.<product name>` | Per-product brew counts, refreshed at startup, every 10 minutes, and on demand |
@@ -67,6 +67,10 @@ After the machine accepts the brew request, the adapter reports acceptance in
 `info.commandResult` and resets the switch to `false` with `ack: true`. A rejected
 request or missing reply leaves the switch unacknowledged.
 Switch and counter IDs use the catalog product name, including spaces.
+The JSON catalog is at `products.catalogData`. Upgrades convert the former
+`products.catalog` JSON state into the channel for existing brew switches.
+Catalog history settings move to `products.catalogData`; historical records
+remain under the old ID. Update scripts that read the JSON catalog.
 Characters that ioBroker forbids in IDs become underscores. Products that
 share a name get their hex product codes in parentheses. A successful
 statistics refresh creates named counters and removes the old adapter-managed
@@ -125,7 +129,7 @@ The catalog determines which splits and grind levels each product accepts.
 Use `preselections` to request options such as a cold Espresso or an extra
 shot in a Cappuccino. For example, on the Z10 use
 `{"productCode": 2, "preselections": ["coldbrew"]}`. The
-`availablePreselections` list in `products.catalog` gives the choices for each
+`availablePreselections` list in `products.catalogData` gives the choices for each
 product. A `+` in that list marks a combination. Pass its names as separate
 array entries in a JSON recipe. On legacy machines, ground coffee (`powder`),
 cold or light brew, and extra shot (`xtrashot`) replace strength, temperature,
@@ -221,6 +225,8 @@ for subsequent versions.
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Make `products.catalog` a channel and move its JSON data to `products.catalogData`, preserving brew-switch IDs and catalog history settings during upgrade.
 
 - Link to JURA’s website in the adapter description.
 - Require `@iobroker/testing` 6.3.4 or later for adapter tests.

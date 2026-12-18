@@ -24,6 +24,43 @@ async function startPaired(
   return { machine, ...fixture };
 }
 
+test('catalog migration preserves brew switches and history while removing state parents', async t => {
+  for (const upgrade of [false, true]) {
+    await t.test(upgrade ? 'existing catalog state' : 'fresh installation', async t => {
+      const history = { 'history.0': { enabled: true } };
+      const { adapter, poll } = await startAdapter(t, new SimulatedMachine(), config, store => {
+        if (!upgrade) return;
+        store.objects.set('products.catalog', {
+          type: 'state',
+          common: { name: 'Catalog', type: 'string', role: 'json', read: true, write: false, custom: history },
+          native: {},
+        });
+        store.write('products.catalog', '[]', true);
+        store.objects.set(espresso, {
+          type: 'state',
+          common: { name: 'Brew Espresso', type: 'boolean', role: 'switch', read: true, write: true, custom: history, dontDelete: true },
+          native: {},
+        });
+      });
+      await poll();
+      assert.equal(adapter.objects.get('products.catalog')?.type, 'channel');
+      assert.equal(adapter.states.has('products.catalog'), false);
+      assert(Array.isArray(JSON.parse(String(adapter.states.get('products.catalogData')?.val))));
+      assert.equal(adapter.objects.get(espresso)?.type, 'state');
+      for (const [id, object] of adapter.objects) {
+        if (object.type === 'state') {
+          assert(![...adapter.objects.keys()].some(child => child.startsWith(id + '.')), `${id} must not have children`);
+        }
+      }
+      if (upgrade) {
+        assert.deepEqual((adapter.objects.get('products.catalogData')?.common as ioBroker.StateCommon).custom, history);
+        assert.deepEqual((adapter.objects.get(espresso)?.common as ioBroker.StateCommon).custom, history);
+        assert.equal(adapter.objects.get(espresso)?.common.dontDelete, true);
+      }
+    });
+  }
+});
+
 test('cold brew catalog switches use the base product code and follow machine support', async t => {
   const cold = 'products.catalog.Cold Brew Espresso';
   const { adapter, machine, poll } = await startPaired(t);

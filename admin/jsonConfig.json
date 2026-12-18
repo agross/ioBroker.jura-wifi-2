@@ -141,7 +141,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.strength))",
           "xs": 12,
@@ -161,7 +161,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.water))",
           "xs": 12,
@@ -181,7 +181,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.milkAmount))",
           "xs": 12,
@@ -201,7 +201,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.milk))",
           "xs": 12,
@@ -221,7 +221,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.bypass))",
           "xs": 12,
@@ -241,7 +241,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && (p.grindLevel || p.additionalSettings?.GRINDER_FREENESS?.argument === 'F17')))",
           "xs": 12,
@@ -262,7 +262,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.additionalSettings?.GRINDER_RATIO?.argument === 'F2'))",
           "xs": 12,
@@ -282,7 +282,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.availablePreselections?.length))",
           "xs": 12,
@@ -302,7 +302,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.strokes))",
           "xs": 12,
@@ -322,7 +322,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.milkPause))",
           "xs": 12,
@@ -342,7 +342,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.milkTemperature))",
           "xs": 12,
@@ -363,7 +363,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.milkFoamTemperature))",
           "xs": 12,
@@ -383,7 +383,7 @@
           "manual": false,
           "default": "default",
           "dependsOnStates": {
-            "catalog": ".products.catalog"
+            "catalog": ".products.catalogData"
           },
           "hidden": "(data.useJson ?? !!data.recipe) || !data.productCode || (typeof _states !== 'undefined' && !JSON.parse(_states.catalog?.val || '[]')?.some(p => p.code === Number(data.productCode) && p.defaultTemperature))",
           "xs": 12,
@@ -399,7 +399,7 @@
           "hidden": "!(data.useJson ?? !!data.recipe)",
           "validateJson": true,
           "allowEmpty": true,
-          "help": "Enter a numeric productCode and any overrides you want. Example: {\"productCode\": 5, \"water\": 90, \"milkAmount\": 9, \"milkFoam\": 2}. Omitted settings use the base drink defaults. Find product codes and allowed ranges in the products.catalog state.",
+          "help": "Enter a numeric productCode and any overrides you want. Example: {\"productCode\": 5, \"water\": 90, \"milkAmount\": 9, \"milkFoam\": 2}. Omitted settings use the base drink defaults. Find product codes and allowed ranges in the products.catalogData state.",
           "minRows": 3,
           "newLine": true,
           "xs": 12,

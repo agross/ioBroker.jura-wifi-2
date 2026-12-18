@@ -243,7 +243,7 @@ const statusStates = {
   'status.dispensed': ['Water dispensed', 'number', 'value', 'ml'],
   'status.target': ['Target water', 'number', 'value', 'ml'],
   'status.progress': ['Dispensing progress', 'number', 'value', '%'],
-  'products.catalog': ['Supported products and parameters', 'string', 'json'],
+  'products.catalogData': ['Supported products and parameters', 'string', 'json'],
 } as const;
 
 const productId = (code: number) =>
@@ -356,6 +356,7 @@ class JuraAdapter extends Adapter {
       commands: 'Commands',
     }))
       await this.channel(id, name);
+    await this.prepareProductCatalog();
     for (const [id, [name, type, role, unit]] of Object.entries(statusStates)) {
       await this.state(id, name, type, role, unit ? { unit } : {});
     }
@@ -391,6 +392,38 @@ class JuraAdapter extends Adapter {
           if (!this.lifecycle.signal.aborted) this.schedulePoll(this.interval);
         });
     }, delay);
+  }
+
+  private async prepareProductCatalog() {
+    const previous = await this.getObjectAsync('products.catalog');
+    if (previous?.type === 'state') {
+      const current = await this.getObjectAsync('products.catalogData');
+      const successor = current?.type === 'state' ? current : undefined;
+      await this.setObjectAsync('products.catalogData', {
+        ...previous,
+        ...successor,
+        _id: `${this.namespace}.products.catalogData`,
+        type: 'state',
+        common: {
+          ...previous.common,
+          ...successor?.common,
+          name: 'Supported products and parameters',
+          custom: {
+            ...previous.common.custom,
+            ...(successor?.type === 'state' ? successor.common.custom : {}),
+          },
+        },
+        native: { ...previous.native, ...successor?.native },
+      });
+      await this.setObjectAsync('products.catalog', {
+        ...previous,
+        type: 'channel',
+        common: { name: 'Product brew switches' },
+      });
+      await this.delStateAsync('products.catalog');
+    } else {
+      await this.channel('products.catalog', 'Product brew switches');
+    }
   }
 
   private async poll() {
@@ -471,7 +504,7 @@ class JuraAdapter extends Adapter {
       'status.dispensed': status.progress?.dispensedMl ?? null,
       'status.target': status.progress?.targetMl ?? null,
       'status.progress': status.progress?.percent ?? null,
-      'products.catalog': catalog
+      'products.catalogData': catalog
         ? JSON.stringify(
             catalog.products.map(product => ({
               ...product,
@@ -557,7 +590,7 @@ class JuraAdapter extends Adapter {
       try {
         const request = customBrewRequest(row);
         if (!Number.isInteger(request.productCode)) {
-          throw new Error('Use a numeric productCode from products.catalog');
+          throw new Error('Use a numeric productCode from products.catalogData');
         }
         this.customRecipes.set(id, { name, request });
       } catch (error) {
@@ -861,7 +894,7 @@ class JuraAdapter extends Adapter {
           switchProduct ??
           catalog.products.find(entry => entry.code === productCode);
         if (!product)
-          throw new Error('Use a productCode from products.catalog');
+          throw new Error('Use a productCode from products.catalogData');
         const payload = brewPayload(product, overrides, catalog);
         await authenticated(
           this.machineHost,
