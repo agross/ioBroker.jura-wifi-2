@@ -176,28 +176,18 @@ See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates,
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.4.0 (2026-12-18)
 
-- Populate the JSON editor from the selected base drink and guided overrides when switching modes.
-
-- Reuse existing custom-drink IDs after case-only name changes so history and deletion protection cannot cause duplicate IDs.
-
+- Make `products.catalog` a channel and move its JSON data to `products.catalogData`. Update scripts that read the catalog.
 - Replace invalid characters in product, counter, and custom drink IDs with underscores while keeping display names. Update scripts using the old IDs.
-
+- Populate the JSON editor from the selected base drink and guided overrides when switching modes.
+- Reuse existing custom-drink IDs after case-only name changes so history and deletion protection cannot cause duplicate IDs.
 - Make the stop and statistics refresh buttons write-only on new and existing installations.
-
 - Preserve cached catalog JSON and deletion protection when migrating the catalog state.
-
 - Keep production TypeScript under `src/` and update build, package, and catalog-loading paths.
-
 - Move contributor, catalog-import, and release instructions into the English development guide.
-
 - Keep obsolete brew switches with user history settings as read-only inactive states, and restore controls when their recipes return.
-
 - Reject custom-drink IDs that differ only by case and disambiguate case-insensitive catalog name collisions.
-
-- Make `products.catalog` a channel and move its JSON data to `products.catalogData`, preserving brew-switch IDs and catalog history settings during upgrade.
-
 - Link to JURA’s website in the adapter description.
 - Require `@iobroker/testing` 6.3.4 or later for adapter tests.
 - Use ESLint from the shared ioBroker configuration’s peer dependencies.

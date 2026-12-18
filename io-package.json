@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "jura-wifi-2",
-    "version": "0.3.7",
+    "version": "0.4.0",
     "news": {
+      "0.4.0": {
+        "en": "Update scripts to read catalog JSON from `products.catalogData`. Invalid characters in drink and counter IDs now become underscores. The JSON editor shows guided settings.",
+        "de": "Skripte auf `products.catalogData` für den JSON-Katalog umstellen. Unterstriche ersetzen ungültige Zeichen in Getränke- und Zähler-IDs. Der JSON-Editor zeigt die gewählten Einstellungen.",
+        "ru": "Обновите скрипты для чтения каталога JSON из `products.catalogData`. Недопустимые символы в идентификаторах напитков и счётчиков заменены на подчёркивания. Редактор JSON показывает выбранные настройки.",
+        "pt": "Atualize os scripts para ler o catálogo JSON em `products.catalogData`. Caracteres inválidos nos IDs de bebidas e contadores passam a ser sublinhados. O editor JSON mostra as opções escolhidas.",
+        "nl": "Pas scripts aan om de JSON-catalogus uit `products.catalogData` te lezen. Ongeldige tekens in drank- en teller-ID’s worden vervangen door underscores. De JSON-editor toont de gekozen instellingen.",
+        "fr": "Adaptez les scripts pour lire le catalogue JSON dans `products.catalogData`. Les caractères non valides des identifiants de boissons et de compteurs sont remplacés par des tirets bas. L’éditeur JSON affiche les réglages choisis.",
+        "it": "Aggiorna gli script per leggere il catalogo JSON da `products.catalogData`. I caratteri non validi negli ID di bevande e contatori diventano trattini bassi. L’editor JSON mostra le impostazioni selezionate.",
+        "es": "Actualiza los scripts para leer el catálogo JSON desde `products.catalogData`. Los caracteres no válidos en los ID de bebidas y contadores se sustituyen por guiones bajos. El editor JSON muestra los ajustes seleccionados.",
+        "pl": "Zaktualizuj skrypty, aby odczytywały katalog JSON z `products.catalogData`. Niedozwolone znaki w identyfikatorach napojów i liczników zastępują podkreślenia. Edytor JSON pokazuje wybrane ustawienia.",
+        "uk": "Оновіть скрипти для читання каталогу JSON з `products.catalogData`. Недопустимі символи в ідентифікаторах напоїв і лічильників замінено на підкреслення. Редактор JSON показує вибрані налаштування.",
+        "zh-cn": "请更新脚本，从 `products.catalogData` 读取 JSON 目录。饮品和计数器 ID 中的无效字符现已替换为下划线。JSON 编辑器会显示所选设置。"
+      },
       "0.3.7": {
         "en": "Expose the filter alert as the boolean state `status.filterChangeNecessary`.",
         "de": "Den Filterhinweis als booleschen Datenpunkt `status.filterChangeNecessary` bereitstellen.",
