@@ -66,17 +66,18 @@ Write commands with `ack: false`. Write `true` to a product switch to brew it.
 After the machine accepts the brew request, the adapter reports acceptance in
 `info.commandResult` and resets the switch to `false` with `ack: true`. A rejected
 request or missing reply leaves the switch unacknowledged.
-Switch and counter IDs use the catalog product name, including spaces.
+Switch, counter, and custom drink IDs retain ASCII letters, digits, underscores,
+commas, and hyphens. Each other character becomes an underscore. Display names
+stay unchanged. Update scripts that use the old IDs.
 The JSON catalog is at `products.catalogData`. Upgrades convert the former
 `products.catalog` JSON state into the channel for existing brew switches.
 Catalog history settings move to `products.catalogData`; historical records
 remain under the old ID. Update scripts that read the JSON catalog.
-Characters that ioBroker forbids in IDs become underscores. Products that
-share a name get their hex product codes in parentheses. A successful
+Products with matching IDs get a suffix such as `__02_` containing the hex product code. A successful
 statistics refresh creates named counters and removes the old adapter-managed
 hex counters. Counters with custom history settings stay at their old IDs.
 Update scripts that addressed hex IDs.
-On the Z10, `products.counts.2 Espressi` and `products.counts.2 Coffee` also
+On the Z10, `products.counts.2_Espressi` and `products.counts.2_Coffee` also
 show the double-drink counts. These two entries are counters only.
 The command states under `commands` reset after each processed request.
 Brew results report acceptance. Stop results report that the request was sent.
@@ -137,7 +138,7 @@ and brewing cycles respectively. Leave those fields at their defaults when
 using the corresponding preselection.
 
 Drinks that support Cold Brew also get a catalog switch such as
-`products.catalog.Cold Brew Espresso`. The switch uses the base drink's
+`products.catalog.Cold_Brew_Espresso`. The switch uses the base drink's
 defaults and selects Cold Brew. Both versions use the same machine product
 code and share its counter.
 
@@ -163,7 +164,7 @@ that editor automatically.
 ```
 
 After saving, write `true` with `ack: false` to
-`jura-wifi-2.0.products.custom.My Drink`. The switch resets to `false` with
+`jura-wifi-2.0.products.custom.My_Drink`. The switch resets to `false` with
 `ack: true` when the machine accepts the request. Custom recipes are stored in
 the adapter settings. They leave the machine's saved recipes unchanged.
 Removed recipes with history settings or deletion protection remain as read-only
@@ -176,6 +177,8 @@ See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates,
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Replace invalid characters in product, counter, and custom drink IDs with underscores while keeping display names. Update scripts using the old IDs.
 
 - Make the stop and statistics refresh buttons write-only on new and existing installations.
 

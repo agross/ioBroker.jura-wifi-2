@@ -483,7 +483,7 @@ class JuraAdapter extends Adapter {
             )
           )
             continue;
-          const coldId = id.replace('products.catalog.', 'products.catalog.Cold Brew ');
+          const coldId = id.replace('products.catalog.', 'products.catalog.Cold_Brew_');
           if (!switches.has(coldId)) {
             switches.set(coldId, {
               product,
@@ -583,7 +583,7 @@ class JuraAdapter extends Adapter {
           ([otherId, other]) => otherId.toLowerCase() === id.toLowerCase() && other !== product,
         );
         return [
-          sharedName ? `${id} (${productId(product.code)})` : id,
+          sharedName ? `${id}__${productId(product.code)}_` : id,
           product,
         ];
       }),
@@ -591,7 +591,19 @@ class JuraAdapter extends Adapter {
   }
 
   private productStateName(name: string) {
-    return name.replace(this.FORBIDDEN_CHARS, '_').replaceAll('.', '_');
+    return name.replace(/[^a-zA-Z0-9_,-]/gu, '_');
+  }
+
+  private async removeLegacyProductName(group: 'catalog' | 'counts', product: ProductIdentity) {
+    const oldName = product.name.replace(this.FORBIDDEN_CHARS, '_').replaceAll('.', '_');
+    const prefix = `products.${group}.`;
+    const isSwitch = group === 'catalog';
+    const name = isSwitch ? `Brew ${product.name}` : product.name;
+    const role = isSwitch ? 'switch' : 'value';
+    if (oldName !== this.productStateName(product.name)) {
+      await this.removeLegacyState(prefix + oldName, name, role);
+    }
+    await this.removeLegacyState(`${prefix}${oldName} (${productId(product.code)})`, name, role);
   }
 
   private async syncCustomRecipes() {
@@ -698,6 +710,7 @@ class JuraAdapter extends Adapter {
     await this.enableBrewSwitch(id, recipe.name);
 
     if (recipe.coldBrew) return;
+    await this.removeLegacyProductName('catalog', recipe.product);
     const legacyId = `products.catalog.${productId(recipe.product.code)}`;
     if (id !== legacyId) await this.removeLegacyState(legacyId, name, 'switch');
   }
@@ -1004,6 +1017,7 @@ class JuraAdapter extends Adapter {
     for (const [id, product] of countStates) {
       await this.state(id, product.name, 'number', 'value');
       values[id] = counts.get(product.code) ?? null;
+      if (catalogChanged) await this.removeLegacyProductName('counts', product);
     }
     for (const [kind, names, counters, unit] of [
       ['percent', catalog.maintenanceStatusFields, stats.maintenance, '%'],

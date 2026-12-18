@@ -81,13 +81,39 @@ test('catalog migration preserves brew switches and history while removing state
   }
 });
 
+test('upgrade replaces invalid ID characters and retains product labels', async t => {
+  const name = 'Hotwater Portion(Green tea)';
+  const { adapter, poll } = await startAdapter(t, new SimulatedMachine(), {
+    ...config,
+    customRecipes: [{ name: 'Tea,- (🌿)', recipe: '{"productCode":2}' }],
+  }, store => {
+    for (const group of ['catalog', 'counts']) {
+      const brew = group === 'catalog';
+      store.objects.set(`products.${group}.${name}`, {
+        type: 'state',
+        from: 'system.adapter.jura-wifi-2.0',
+        common: { name: brew ? `Brew ${name}` : name, type: brew ? 'boolean' : 'number',
+          role: brew ? 'switch' : 'value', read: true, write: brew },
+        native: {},
+      });
+    }
+  });
+  await poll();
+  await poll();
+  await until(() => adapter.states.get(commandResult)?.val === 'Statistics refreshed', 'startup statistics');
+  for (const id of adapter.objects.keys()) assert.match(id, /^[a-zA-Z0-9_.,-]+$/);
+  assert.equal(adapter.objects.get('products.catalog.Hotwater_Portion_Green_tea_')?.common.name, `Brew ${name}`);
+  assert.equal(adapter.objects.get('products.counts.Hotwater_Portion_Green_tea_')?.common.name, name);
+  assert.equal(adapter.objects.get('products.custom.Tea,-____')?.common.name, 'Brew Tea,- (🌿)');
+});
+
 test('cold brew catalog switches use the base product code and follow machine support', async t => {
-  const cold = 'products.catalog.Cold Brew Espresso';
+  const cold = 'products.catalog.Cold_Brew_Espresso';
   const { adapter, machine, poll } = await startPaired(t);
   assert.equal(adapter.objects.get(espresso)?.common.name, 'Brew Espresso');
   assert.equal(adapter.objects.get(cold)?.common.name, 'Brew Cold Brew Espresso');
-  assert.equal(adapter.objects.has('products.catalog.Cold Brew Barista Lungo'), false);
-  assert.equal(adapter.objects.has('products.counts.Cold Brew Espresso'), false);
+  assert.equal(adapter.objects.has('products.catalog.Cold_Brew_Barista_Lungo'), false);
+  assert.equal(adapter.objects.has('products.counts.Cold_Brew_Espresso'), false);
 
   adapter.write(cold, true);
   await until(
@@ -108,7 +134,7 @@ test('cold brew catalog switches use the base product code and follow machine su
 });
 
 test('a custom drink sends its saved recipe and resets after acceptance', async t => {
-  const id = 'products.custom.My Drink';
+  const id = 'products.custom.My_Drink';
   const { adapter, machine, poll } = await startPaired(t, [
     {
       name: 'My Drink',
@@ -143,7 +169,7 @@ test('a custom drink sends its saved recipe and resets after acceptance', async 
 });
 
 test('a guided custom drink uses selected overrides and ignores values from a previous base drink', async t => {
-  const id = 'products.custom.Guided Milkcoffee';
+  const id = 'products.custom.Guided_Milkcoffee';
   const { adapter, machine } = await startPaired(t, [
     {
       name: 'Guided Milkcoffee',
@@ -309,7 +335,7 @@ test('Admin can edit saved tea water after a restart with the machine off', asyn
 });
 
 test('invalid custom drink parameters leave the switch unacknowledged', async t => {
-  const id = 'products.custom.Too Much Milk';
+  const id = 'products.custom.Too_Much_Milk';
   const { adapter, machine } = await startPaired(t, [
     { name: 'Too Much Milk', recipe: '{"productCode":5,"milkAmount":100}' },
   ]);
@@ -367,7 +393,7 @@ test('preserved obsolete switches become inactive and a returning recipe works a
       ['products.custom.Removed', 'Brew Removed', { customRecipe: true }],
       ['products.catalog.Cold Brew Removed', 'Brew Cold Brew Removed', { coldBrew: true }],
       ['products.catalog.02', 'Brew Espresso', {}],
-      ['products.custom.Returning Drink', 'Brew Returning Drink (inactive)', { customRecipe: true }],
+      ['products.custom.Returning_Drink', 'Brew Returning Drink (inactive)', { customRecipe: true }],
     ] as const) {
       store.objects.set(id, {
         type: 'state',
@@ -390,11 +416,11 @@ test('preserved obsolete switches become inactive and a returning recipe works a
     adapter.write(id, true);
   }
   assert.deepEqual(machine.brewRequests, []);
-  const restored = adapter.objects.get('products.custom.Returning Drink')!;
+  const restored = adapter.objects.get('products.custom.Returning_Drink')!;
   assert.equal((restored.common as ioBroker.StateCommon).write, true);
   assert.equal(restored.common.name, 'Brew Returning Drink');
   assert.deepEqual((restored.common as ioBroker.StateCommon).custom, history);
-  adapter.write('products.custom.Returning Drink', true);
+  adapter.write('products.custom.Returning_Drink', true);
   await until(() => machine.brewRequests.length === 1, 'restored recipe command');
 });
 
@@ -407,8 +433,8 @@ test('catalog names differing only by case get product-code suffixes', async t =
     coffee.name = originalName;
   });
   const { adapter } = await startPaired(t);
-  assert(adapter.objects.has('products.catalog.Espresso (02)'));
-  assert(adapter.objects.has('products.catalog.espresso (03)'));
+  assert(adapter.objects.has('products.catalog.Espresso__02_'));
+  assert(adapter.objects.has('products.catalog.espresso__03_'));
   const ids = [...adapter.objects.keys()].map(id => id.toLowerCase());
   assert.equal(new Set(ids).size, ids.length);
 });
@@ -678,10 +704,10 @@ test('statistics refresh at startup and wait for idle when ten minutes are due',
   const { adapter, machine, now, poll } = await startPaired(t);
   assert.equal(machine.statisticsReads, 1);
   assert.equal(adapter.states.get('products.counts.Total')?.val, 12);
-  assert.equal(adapter.states.get('products.counts.2 Espressi')?.val, 2);
-  assert.equal(adapter.states.get('products.counts.2 Coffee')?.val, 3);
-  assert.equal(adapter.objects.has('products.catalog.2 Espressi'), false);
-  assert.equal(adapter.objects.has('products.catalog.2 Coffee'), false);
+  assert.equal(adapter.states.get('products.counts.2_Espressi')?.val, 2);
+  assert.equal(adapter.states.get('products.counts.2_Coffee')?.val, 3);
+  assert.equal(adapter.objects.has('products.catalog.2_Espressi'), false);
+  assert.equal(adapter.objects.has('products.catalog.2_Coffee'), false);
   const due = now() + 600_000;
 
   await poll(due - 1000);
