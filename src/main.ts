@@ -434,8 +434,12 @@ class JuraAdapter extends Adapter {
       await this.setObjectAsync('products.catalog', {
         ...previous,
         type: 'channel',
-        common: { name: 'Product brew switches' },
+        common: { name: 'Product brew switches', dontDelete: previous.common.dontDelete },
       });
+      const previousValue = await this.getStateAsync('products.catalog');
+      if (previousValue && !(await this.getStateAsync('products.catalogData'))) {
+        await this.setStateAsync('products.catalogData', previousValue.val, true);
+      }
       await this.delStateAsync('products.catalog');
     } else {
       await this.channel('products.catalog', 'Product brew switches');

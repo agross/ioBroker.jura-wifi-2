@@ -43,6 +43,7 @@ test('catalog migration preserves brew switches and history while removing state
           native: {},
         });
       });
+      if (upgrade) assert.equal(adapter.states.get('products.catalogData')?.val, '[]');
       await poll();
       assert.equal(adapter.objects.get('products.catalog')?.type, 'channel');
       assert.equal(adapter.states.has('products.catalog'), false);
