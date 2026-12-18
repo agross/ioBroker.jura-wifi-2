@@ -230,7 +230,7 @@ function requestedPreselections(
   return names;
 }
 
-const catalogDirectory = path.join(__dirname, '..', '..', 'lib', 'catalogs');
+const catalogDirectory = path.join(__dirname, '..', '..', '..', 'lib', 'catalogs');
 const catalogIds = new Set(
   readdirSync(catalogDirectory)
     .filter(file => file.endsWith('.json'))

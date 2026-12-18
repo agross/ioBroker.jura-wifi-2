@@ -6,7 +6,7 @@ import type { TestContext } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { compileFunction } from 'node:vm';
 import { FORBIDDEN_CHARS } from '@iobroker/adapter-core/tools';
-import * as protocol from '../../lib/jura';
+import * as protocol from '../../src/lib/jura';
 import type { SimulatedMachine } from './machine';
 
 type TestObject = Pick<ioBroker.Object, 'type' | 'common' | 'native'> & {
@@ -177,7 +177,7 @@ export async function startAdapter(
   await machine.start(t);
   let now = 0;
   let timer: { callback: () => void; due: number } | undefined;
-  const entry = require.resolve('../../main');
+  const entry = require.resolve('../../src/main');
   const requireFromAdapter = createRequire(entry);
   const load = compileFunction(
     readFileSync(entry, 'utf8'),

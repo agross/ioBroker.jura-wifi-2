@@ -3,7 +3,7 @@ import dgram from 'node:dgram';
 import { once } from 'node:events';
 import net, { type Socket } from 'node:net';
 import type { TestContext } from 'node:test';
-import { decodeFrame, encodeFrame } from '../../lib/jura';
+import { decodeFrame, encodeFrame } from '../../src/lib/jura';
 
 export const token = 'a'.repeat(64);
 const clientId = '696F42726F6B6572';

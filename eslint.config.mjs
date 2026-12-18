@@ -14,7 +14,7 @@ export default [
     },
   },
   {
-    files: ['main.ts'],
+    files: ['src/main.ts'],
     rules: {
       // ioBroker extends its global AdapterConfig namespace through declaration merging.
       '@typescript-eslint/no-namespace': ['error', { allowDeclarations: true }],

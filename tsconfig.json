@@ -10,5 +10,5 @@
     "noEmitOnError": true,
     "skipLibCheck": false
   },
-  "include": ["main.ts", "lib/**/*.ts", "test/**/*.ts"]
+  "include": ["src/**/*.ts", "test/**/*.ts"]
 }

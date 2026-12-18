@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
 import { startAdapter, until } from './fixtures/adapter';
 import { SimulatedMachine, token } from './fixtures/machine';
-import { catalogFor } from '../lib/jura';
+import { catalogFor } from '../src/lib/jura';
 
 const config = { host: 'localhost', pollInterval: 1, setupPin: '', token };
 const espresso = 'products.catalog.Espresso';

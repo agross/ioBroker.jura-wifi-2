@@ -15,7 +15,7 @@ import {
   pair,
   pollStatus,
   readStatistics,
-} from '../lib/jura';
+} from '../src/lib/jura';
 
 function statusPacket(payload: Buffer, idle = true) {
   const reply = Buffer.alloc(110 + payload.length);

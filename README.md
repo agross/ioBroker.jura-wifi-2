@@ -177,6 +177,8 @@ See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates,
 
 ### **WORK IN PROGRESS**
 
+- Keep production TypeScript under `src/` and update build, package, and catalog-loading paths.
+
 - Move contributor, catalog-import, and release instructions into the English development guide.
 
 - Keep obsolete brew switches with user history settings as read-only inactive states, and restore controls when their recipes return.
