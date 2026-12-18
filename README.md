@@ -226,6 +226,8 @@ for subsequent versions.
 
 ### **WORK IN PROGRESS**
 
+- Reject custom-drink IDs that differ only by case and disambiguate case-insensitive catalog name collisions.
+
 - Make `products.catalog` a channel and move its JSON data to `products.catalogData`, preserving brew-switch IDs and catalog history settings during upgrade.
 
 - Link to JURA’s website in the adapter description.

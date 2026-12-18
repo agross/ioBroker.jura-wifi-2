@@ -554,7 +554,7 @@ class JuraAdapter extends Adapter {
     return new Map(
       entries.map(([id, product]) => {
         const sharedName = entries.some(
-          ([otherId, other]) => otherId === id && other !== product,
+          ([otherId, other]) => otherId.toLowerCase() === id.toLowerCase() && other !== product,
         );
         return [
           sharedName ? `${id} (${productId(product.code)})` : id,
@@ -570,7 +570,7 @@ class JuraAdapter extends Adapter {
 
   private async syncCustomRecipes() {
     const prefix = 'products.custom.';
-    const seen = new Set<string>();
+    const seen = new Map<string, string>();
     const rows = this.config.customRecipes;
     for (const row of Array.isArray(rows) ? rows : []) {
       const name = typeof row?.name === 'string' ? row.name.trim() : '';
@@ -579,14 +579,16 @@ class JuraAdapter extends Adapter {
         continue;
       }
       const id = prefix + this.productStateName(name);
-      if (seen.has(id)) {
-        this.customRecipes.delete(id);
+      const collisionKey = id.toLowerCase();
+      const previousId = seen.get(collisionKey);
+      if (previousId) {
+        this.customRecipes.delete(previousId);
         this.log.warn(
           `Custom drink names must have distinct state IDs: ${name}`,
         );
         continue;
       }
-      seen.add(id);
+      seen.set(collisionKey, id);
       try {
         const request = customBrewRequest(row);
         if (!Number.isInteger(request.productCode)) {

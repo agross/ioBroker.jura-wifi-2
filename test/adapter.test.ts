@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
 import { startAdapter, until } from './fixtures/adapter';
 import { SimulatedMachine, token } from './fixtures/machine';
+import { catalogFor } from '../lib/jura';
 
 const config = { host: 'localhost', pollInterval: 1, setupPin: '', token };
 const espresso = 'products.catalog.Espresso';
@@ -314,6 +315,8 @@ test('custom drink synchronization removes stale switches and skips ambiguous na
       customRecipes: [
         { name: 'Same.Name', recipe: '{"productCode":2}' },
         { name: 'Same_Name', recipe: '{"productCode":3}' },
+        { name: 'Espresso', recipe: '{"productCode":2}' },
+        { name: 'espresso', recipe: '{"productCode":3}' },
         { name: 'Invalid JSON', recipe: '[' },
       ],
     },
@@ -328,9 +331,25 @@ test('custom drink synchronization removes stale switches and skips ambiguous na
       });
     },
   );
-  for (const name of ['Old Drink', 'Same_Name', 'Invalid JSON']) {
+  for (const name of ['Old Drink', 'Same_Name', 'Invalid JSON', 'Espresso', 'espresso']) {
     assert.equal(adapter.objects.has(prefix + name), false);
   }
+  assert(adapter.warnings.includes('Custom drink names must have distinct state IDs: espresso'));
+});
+
+test('catalog names differing only by case get product-code suffixes', async t => {
+  const catalog = catalogFor('EF545M V02.01')!;
+  const coffee = catalog.products.find(product => product.name === 'Coffee')!;
+  const originalName = coffee.name;
+  coffee.name = 'espresso';
+  t.after(() => {
+    coffee.name = originalName;
+  });
+  const { adapter } = await startPaired(t);
+  assert(adapter.objects.has('products.catalog.Espresso (02)'));
+  assert(adapter.objects.has('products.catalog.espresso (03)'));
+  const ids = [...adapter.objects.keys()].map(id => id.toLowerCase());
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test('a brew switch resets only after the machine accepts the request', async t => {

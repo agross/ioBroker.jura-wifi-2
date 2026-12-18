@@ -27,7 +27,14 @@ export async function until(condition: () => boolean, description: string) {
 class StateStore extends EventEmitter {
   readonly namespace = 'jura-wifi-2.0';
   readonly FORBIDDEN_CHARS = FORBIDDEN_CHARS;
-  readonly log = { error: () => {}, debug: () => {}, warn: () => {} };
+  readonly warnings: string[] = [];
+  readonly log = {
+    error: () => {},
+    debug: () => {},
+    warn: (message: string) => {
+      this.warnings.push(message);
+    },
+  };
   readonly objects = new Map<string, TestObject>();
   readonly states = new Map<string, ioBroker.State>();
   readonly writes: { id: string; val: ioBroker.StateValue; ack: boolean }[] =
