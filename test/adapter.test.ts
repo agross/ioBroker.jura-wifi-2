@@ -101,10 +101,10 @@ test('upgrade replaces invalid ID characters and retains product labels', async 
   await poll();
   await poll();
   await until(() => adapter.states.get(commandResult)?.val === 'Statistics refreshed', 'startup statistics');
-  for (const id of adapter.objects.keys()) assert.match(id, /^[a-zA-Z0-9_.,-]+$/);
+  for (const id of adapter.objects.keys()) assert.match(id, /^[a-zA-Z0-9_.-]+$/);
   assert.equal(adapter.objects.get('products.catalog.Hotwater_Portion_Green_tea_')?.common.name, `Brew ${name}`);
   assert.equal(adapter.objects.get('products.counts.Hotwater_Portion_Green_tea_')?.common.name, name);
-  assert.equal(adapter.objects.get('products.custom.Tea,-____')?.common.name, 'Brew Tea,- (🌿)');
+  assert.equal(adapter.objects.get('products.custom.Tea_-____')?.common.name, 'Brew Tea,- (🌿)');
 });
 
 test('cold brew catalog switches use the base product code and follow machine support', async t => {

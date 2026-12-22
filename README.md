@@ -67,8 +67,8 @@ After the machine accepts the brew request, the adapter reports acceptance in
 `info.commandResult` and resets the switch to `false` with `ack: true`. A rejected
 request or missing reply leaves the switch unacknowledged.
 Switch, counter, and custom drink IDs retain ASCII letters, digits, underscores,
-commas, and hyphens. Each other character becomes an underscore. Display names
-stay unchanged. Update scripts that use the old IDs.
+and hyphens. Each other character becomes an underscore. Display names stay
+unchanged. Update scripts that use the old IDs.
 The JSON catalog is at `products.catalogData`. Upgrades convert the former
 `products.catalog` JSON state into the channel for existing brew switches.
 Catalog history settings move to `products.catalogData`; historical records
@@ -175,6 +175,10 @@ states marked `(inactive)`. Adding the recipe again restores its brew switch.
 See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates, and releases.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Replace commas with underscores in product switch, counter, and custom drink IDs. Update scripts that reference IDs containing commas.
 
 ### 0.4.0 (2026-12-18)
 

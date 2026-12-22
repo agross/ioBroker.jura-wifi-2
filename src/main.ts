@@ -591,7 +591,7 @@ class JuraAdapter extends Adapter {
   }
 
   private productStateName(name: string) {
-    return name.replace(/[^a-zA-Z0-9_,-]/gu, '_');
+    return name.replace(/[^a-zA-Z0-9_-]/gu, '_');
   }
 
   private async removeLegacyProductName(group: 'catalog' | 'counts', product: ProductIdentity) {
