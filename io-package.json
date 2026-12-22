@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "jura-wifi-2",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "news": {
+      "0.4.1": {
+        "en": "Commas in drink and counter IDs now become underscores. Update scripts that use the affected IDs.",
+        "de": "Kommas in Getränke- und Zähler-IDs werden durch Unterstriche ersetzt. Skripte mit betroffenen IDs bitte anpassen.",
+        "ru": "Запятые в идентификаторах напитков и счётчиков заменяются на подчёркивания. Обновите скрипты, использующие эти идентификаторы.",
+        "pt": "As vírgulas nos IDs de bebidas e contadores passam a ser sublinhados. Atualize os scripts que usam os IDs afetados.",
+        "nl": "Komma’s in de ID’s van dranken en tellers worden vervangen door underscores. Pas scripts aan die deze ID’s gebruiken.",
+        "fr": "Les virgules dans les identifiants de boissons et de compteurs sont remplacées par des tirets bas. Adaptez les scripts qui utilisent ces identifiants.",
+        "it": "Le virgole negli ID di bevande e contatori vengono sostituite da trattini bassi. Aggiorna gli script che usano gli ID interessati.",
+        "es": "Las comas en los ID de bebidas y contadores se sustituyen por guiones bajos. Actualiza los scripts que usan los ID afectados.",
+        "pl": "Przecinki w identyfikatorach napojów i liczników są zastępowane znakami podkreślenia. Zaktualizuj skrypty używające tych identyfikatorów.",
+        "uk": "Коми в ідентифікаторах напоїв і лічильників замінюються на підкреслення. Оновіть скрипти, що використовують ці ідентифікатори.",
+        "zh-cn": "饮品和计数器 ID 中的逗号现已替换为下划线。请更新使用受影响 ID 的脚本。"
+      },
       "0.4.0": {
         "en": "Update scripts to read catalog JSON from `products.catalogData`. Invalid characters in drink and counter IDs now become underscores. The JSON editor shows guided settings.",
         "de": "Skripte auf `products.catalogData` für den JSON-Katalog umstellen. Unterstriche ersetzen ungültige Zeichen in Getränke- und Zähler-IDs. Der JSON-Editor zeigt die gewählten Einstellungen.",

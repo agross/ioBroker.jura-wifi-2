@@ -176,7 +176,7 @@ See the [development guide](docs/en/DEVELOPMENT.md) for builds, catalog updates,
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.4.1 (2026-12-22)
 
 - Replace commas with underscores in product switch, counter, and custom drink IDs. Update scripts that reference IDs containing commas.
 
